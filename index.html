@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>دورهمی چت | پیام‌رسان اختصاصی</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- صفحه ورود و عضویت -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>دورهمی چت</h1>
+          <p>پیام‌رسان اختصاصی و لحظه‌ای برای دوستان</p>
+        </div>
+      </div>
+
+      <div id="demoPill" class="demo-pill hidden">
+        <span>حالت پیش‌نمایش محلی فعال است. کد دعوت آزمایشی:</span>
+        <code>DOOSTAN2026</code>
+      </div>
+
+      <div id="authError" class="auth-error hidden"></div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" type="button" class="auth-tab active">ورود</button>
+        <button id="tabRegister" type="button" class="auth-tab">عضویت با کد دعوت</button>
+      </div>
+
+      <!-- فرم ورود -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">نام کاربری (انگلیسی)</label>
+          <input id="loginUsername" class="form-input ltr" type="text" placeholder="مثلاً ali" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">رمز عبور</label>
+          <input id="loginPassword" class="form-input ltr" type="password" placeholder="••••••" autocomplete="current-password" required />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn-primary">ورود به گفتگو</button>
+      </form>
+
+      <!-- فرم عضویت -->
+      <form id="registerForm" class="hidden">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regDisplayName">نام نمایشی</label>
+            <input id="regDisplayName" class="form-input" type="text" placeholder="مثلاً ماکان" required />
+          </div>
+          <div class="form-group">
+            <label for="regInviteCode">کد دعوت گروه</label>
+            <input id="regInviteCode" class="form-input ltr" type="text" placeholder="DOOSTAN2026" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regUsername">نام کاربری (انگلیسی)</label>
+            <input id="regUsername" class="form-input ltr" type="text" placeholder="makan" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">رمز عبور (حداقل ۶ حرف)</label>
+            <input id="regPassword" class="form-input ltr" type="password" placeholder="••••••" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <div class="avatar-picker-box">
+          <div class="avatar-picker-top">
+            <div id="regAvatarPreview" class="avatar-circle lg">ش</div>
+            <div style="flex:1;">
+              <label for="regAvatarText" style="font-size:0.78rem;color:var(--text-secondary);display:block;margin-bottom:4px;">حروف آواتار (۱ یا ۲ حرف)</label>
+              <input id="regAvatarText" class="form-input" type="text" maxlength="2" placeholder="مثلاً م" style="padding:7px 10px;font-size:0.86rem;" />
+            </div>
+          </div>
+          <div id="regColorSwatches" class="color-swatches"></div>
+        </div>
+
+        <button id="regSubmitBtn" type="submit" class="btn-primary">ساخت حساب و ورود</button>
+      </form>
+
+      <button id="quickDemoBtn" type="button" class="btn-secondary hidden">
+        ورود سریع به محیط آزمایشی (بدون ساخت حساب)
+      </button>
+    </div>
+  </section>
+
+  <!-- محیط اصلی پیام‌رسان -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+    <!-- سایدبار راست (اتاق‌ها + کاربران آنلاین + پروفایل) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>دورهمی چت</h2>
+            <span id="sidebarOnlineCount">۱ نفر آنلاین</span>
+          </div>
+        </div>
+        <button id="openNewRoomBtn" type="button" class="icon-btn" title="ساخت اتاق جدید" aria-label="ساخت اتاق جدید">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <input id="roomSearchInput" type="search" placeholder="جستجوی اتاق یا گروه..." />
+      </div>
+
+      <div class="sidebar-body">
+        <div class="section-label">
+          <span>اتاق‌ها و گروه‌ها</span>
+          <button id="openNewRoomInlineBtn" type="button" class="section-action">+ اتاق جدید</button>
+        </div>
+        <div id="roomList" class="room-list"></div>
+
+        <div class="section-label" style="margin-top:12px;">
+          <span>کاربران آنلاین</span>
+        </div>
+        <div id="onlineList" class="online-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="me-info">
+          <div id="meAvatar" class="avatar-circle">ش</div>
+          <div class="me-text">
+            <div id="meName" class="me-name">کاربر</div>
+            <div id="meHandle" class="me-handle">@user</div>
+          </div>
+        </div>
+        <div class="me-actions">
+          <button id="openProfileBtn" type="button" class="icon-btn" title="ویرایش رنگ و آواتار" aria-label="ویرایش پروفایل">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+          <button id="logoutBtn" type="button" class="icon-btn" title="خروج از حساب" aria-label="خروج">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- پنجره اصلی گفتگو -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-right">
+          <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-btn" aria-label="منو">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div id="activeRoomIcon" class="room-icon">💬</div>
+          <div class="chat-room-title">
+            <h3 id="activeRoomName">دورهمی عمومی</h3>
+            <p id="activeRoomDesc">گفتگوی آزاد همه دوستان</p>
+          </div>
+        </div>
+        <div class="chat-header-left">
+          <span id="headerDemoBadge" class="header-badge demo hidden">حالت دمو</span>
+          <span class="header-badge">
+            <span class="pulse-dot"></span>
+            <span id="headerOnlineCount">۱ آنلاین</span>
+          </span>
+        </div>
+      </header>
+
+      <div id="messagesContainer" class="messages-container"></div>
+
+      <footer class="composer-wrap">
+        <div class="composer-box">
+          <textarea
+            id="messageInput"
+            class="composer-input"
+            rows="1"
+            placeholder="پیام خود را بنویسید..."
+          ></textarea>
+          <button id="sendBtn" type="button" class="send-btn" title="ارسال پیام" aria-label="ارسال پیام">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="composer-hint">کلید Enter برای ارسال • Shift + Enter برای رفتن به خط جدید</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- مودال ساخت اتاق جدید -->
+  <div id="newRoomModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>ساخت اتاق یا گروه جدید</h3>
+        <button id="closeNewRoomBtn" type="button" class="icon-btn" aria-label="بستن">✕</button>
+      </div>
+      <form id="newRoomForm">
+        <div class="form-group">
+          <label for="newRoomName">نام اتاق</label>
+          <input id="newRoomName" class="form-input" type="text" placeholder="مثلاً سفر شمال" required />
+        </div>
+        <div class="form-group">
+          <label for="newRoomDesc">توضیح کوتاه (اختیاری)</label>
+          <input id="newRoomDesc" class="form-input" type="text" placeholder="هماهنگی و عکس‌های سفر" />
+        </div>
+        <div class="form-group">
+          <label>آیکون اتاق</label>
+          <div id="roomEmojiPicker" class="emoji-picker"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">ساخت اتاق</button>
+          <button id="cancelNewRoomBtn" type="button" class="btn-secondary">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال ویرایش رنگ و آواتار کاربر -->
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>ویرایش نام و آواتار</h3>
+        <button id="closeProfileBtn" type="button" class="icon-btn" aria-label="بستن">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="editDisplayName">نام نمایشی</label>
+          <input id="editDisplayName" class="form-input" type="text" required />
+        </div>
+        <div class="avatar-picker-box">
+          <div class="avatar-picker-top">
+            <div id="editAvatarPreview" class="avatar-circle lg">ش</div>
+            <div style="flex:1;">
+              <label for="editAvatarText" style="font-size:0.78rem;color:var(--text-secondary);display:block;margin-bottom:4px;">حروف آواتار (۱ یا ۲ حرف)</label>
+              <input id="editAvatarText" class="form-input" type="text" maxlength="2" style="padding:7px 10px;font-size:0.86rem;" />
+            </div>
+          </div>
+          <div id="editColorSwatches" class="color-swatches"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">ذخیره تغییرات</button>
+          <button id="cancelProfileBtn" type="button" class="btn-secondary">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/backend.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
